@@ -1,0 +1,589 @@
+/* ============================
+   CONFIGURAÇÕES GERAIS
+============================ */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    background:linear-gradient(135deg,#0d1b2a,#1b263b,#415a77);
+
+    color:white;
+
+    min-height:100vh;
+
+    padding:40px;
+
+}
+
+/* ============================
+          TÍTULO
+============================ */
+
+header{
+
+    text-align:center;
+    margin-bottom:45px;
+
+}
+
+header h1{
+
+    font-size:45px;
+    margin-bottom:15px;
+
+}
+
+header p{
+
+    color:#ddd;
+    font-size:18px;
+
+}
+
+/* ============================
+        DUAS COLUNAS
+============================ */
+
+main{
+
+    display:flex;
+    justify-content:center;
+    gap:40px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ============================
+            CARDS
+============================ */
+
+.card{
+
+    width:500px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(8px);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+
+}
+
+.card h2{
+
+    text-align:center;
+    margin-bottom:20px;
+
+}
+
+/* ============================
+            MESA
+============================ */
+
+.mesa{
+
+    position:relative;
+
+    width:100%;
+
+    height:320px;
+
+    margin:auto;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(#1767c9,#0d56b8);
+
+    border:6px solid #17385d;
+
+}
+
+/* linhas da mesa */
+
+.mesa::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    top:0;
+
+    width:4px;
+
+    height:100%;
+
+    background:white;
+
+    transform:translateX(-50%);
+
+}
+
+.mesa::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:0;
+
+    width:100%;
+
+    height:5px;
+
+    background:white;
+
+}
+
+/* ============================
+           REDE
+============================ */
+
+.rede{
+
+    position:absolute;
+
+    left:50%;
+
+    top:40%;
+
+    transform:translateX(-50%);
+
+    width:8px;
+
+    height:70px;
+
+    background:#f2f2f2;
+
+    border-radius:10px;
+
+    box-shadow:0 0 10px white;
+
+}
+
+/* ============================
+        BOLA 3D
+============================ */
+
+.bola{
+
+    position:absolute;
+
+    width:22px;
+
+    height:22px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle at 30% 30%,
+    white,
+    #ececec,
+    #cfcfcf);
+
+    box-shadow:
+    0 0 12px white;
+
+}
+
+/* ============================
+      RAQUETE REALISTA
+============================ */
+
+.raquete{
+
+    position:absolute;
+
+    width:90px;
+    height:150px;
+
+}
+
+/* parte vermelha */
+
+.cabeca{
+
+    position:absolute;
+
+    width:90px;
+    height:110px;
+
+    background:
+    radial-gradient(circle,
+    #ff6666,
+    #cf1111);
+
+    border:5px solid #202020;
+
+    border-radius:50%;
+
+    box-shadow:
+    inset -10px -10px 20px rgba(0,0,0,.25),
+    inset 10px 10px 15px rgba(255,255,255,.25),
+    0 5px 10px rgba(0,0,0,.45);
+
+}
+
+/* cabo */
+
+.cabo{
+
+    position:absolute;
+
+    left:36px;
+
+    top:92px;
+
+    width:18px;
+
+    height:60px;
+
+    background:
+
+    linear-gradient(
+    #dca56b,
+    #9b5d25);
+
+    border-radius:8px;
+
+    border:2px solid #6d3f15;
+
+    box-shadow:
+    inset 0 0 5px rgba(255,255,255,.35);
+
+}
+
+/* ============================
+ POSIÇÕES INICIAIS
+============================ */
+
+.raquete-correta{
+
+    left:70px;
+    bottom:10px;
+
+}
+
+.raquete-errada{
+
+    right:70px;
+    bottom:10px;
+
+}
+
+.bola-correta{
+
+    left:140px;
+    top:25px;
+
+}
+
+.bola-errada{
+
+    right:140px;
+    top:25px;
+
+}
+
+/* ============================
+      ANIMAÇÕES
+============================ */
+
+.bola-correta{
+
+    animation:
+
+    bolaCorreta 3s linear infinite;
+
+}
+
+.raquete-correta{
+
+    animation:
+
+    raqueteCorreta 3s linear infinite;
+
+}
+
+.bola-errada{
+
+    animation:
+
+    bolaErrada 3s linear infinite;
+
+}
+
+.raquete-errada{
+
+    animation:
+
+    raqueteErrada 3s linear infinite;
+
+}
+
+/* -------- BOLA CERTA -------- */
+
+@keyframes bolaCorreta{
+
+0%{
+
+transform:
+translateY(0);
+
+}
+
+45%{
+
+transform:
+translateY(175px);
+
+}
+
+55%{
+
+transform:
+translateY(145px);
+
+}
+
+100%{
+
+transform:
+translateY(0);
+
+}
+
+}
+
+/* -------- RAQUETE CERTA -------- */
+
+@keyframes raqueteCorreta{
+
+0%{
+
+transform:
+rotate(20deg);
+
+}
+
+40%{
+
+transform:
+rotate(20deg);
+
+}
+
+50%{
+
+transform:
+rotate(-18deg);
+
+}
+
+65%{
+
+transform:
+rotate(18deg);
+
+}
+
+100%{
+
+transform:
+rotate(20deg);
+
+}
+
+}
+
+/* -------- BOLA ERRADA -------- */
+
+@keyframes bolaErrada{
+
+0%{
+
+transform:
+translateY(0);
+
+}
+
+100%{
+
+transform:
+translateY(260px);
+
+}
+
+}
+
+/* -------- RAQUETE ERRADA -------- */
+
+@keyframes raqueteErrada{
+
+0%{
+
+transform:
+rotate(20deg);
+
+}
+
+70%{
+
+transform:
+rotate(20deg);
+
+}
+
+100%{
+
+transform:
+rotate(-10deg);
+
+}
+
+}
+
+/* ============================
+     EXPLICAÇÕES
+============================ */
+
+.texto{
+
+    margin-top:20px;
+
+}
+
+.texto h3{
+
+    margin-bottom:10px;
+
+}
+
+.texto p{
+
+    color:#ddd;
+
+    line-height:1.7;
+
+}
+
+/* ============================
+   ÁREA DAS TECNOLOGIAS
+============================ */
+
+.info{
+
+    margin-top:50px;
+
+}
+
+.info h2{
+
+    text-align:center;
+    margin-bottom:30px;
+
+}
+
+.caixas{
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+}
+
+.caixa{
+
+    width:280px;
+
+    background:rgba(255,255,255,.08);
+
+    padding:20px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+}
+
+.caixa h3{
+
+    margin-bottom:12px;
+
+}
+
+/* ============================
+      BOTÃO
+============================ */
+
+.botoes{
+
+    margin-top:40px;
+
+    text-align:center;
+
+}
+
+button{
+
+    border:none;
+
+    background:#00b894;
+
+    color:white;
+
+    padding:15px 40px;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:scale(1.06);
+
+    background:#00d8a7;
+
+}
+
+/* ============================
+      RODAPÉ
+============================ */
+
+footer{
+
+    margin-top:40px;
+
+    text-align:center;
+
+    color:#ddd;
+
+}
